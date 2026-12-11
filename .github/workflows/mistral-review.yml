@@ -79,6 +79,11 @@ jobs:
             echo
             echo "## Teljes diff"
             git diff "$BASE_SHA...$HEAD_SHA"
+            if [ -f REVIEW_RULES.md ]; then
+              echo
+              echo "## REVIEW_RULES.md (a repo gyökeréből, kötelező betartani)"
+              cat REVIEW_RULES.md
+            fi
           } > "$RUNNER_TEMP/review-input.md"
 
       - name: Vibe review futtatása (csak olvasási eszközök, fix modell, limitek)
@@ -93,7 +98,7 @@ jobs:
             --time-limit ${{ inputs.time_limit_seconds }} \
             --max-price ${{ inputs.max_price_usd }} \
             --trust \
-            --auto-approve \
+            --approval-policy auto-approve \
             --output text > "$RUNNER_TEMP/review-output.md" 2> "$RUNNER_TEMP/vibe-stderr.log" || rc=$?
           # exit 3 = time-limit: a részleges kimenet is használható
           if [ "$rc" -ne 0 ] && [ "$rc" -ne 3 ]; then
