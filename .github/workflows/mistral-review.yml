@@ -93,6 +93,7 @@ jobs:
             --time-limit ${{ inputs.time_limit_seconds }} \
             --max-price ${{ inputs.max_price_usd }} \
             --trust \
+            --auto-approve \
             --output text > "$RUNNER_TEMP/review-output.md" 2> "$RUNNER_TEMP/vibe-stderr.log" || rc=$?
           # exit 3 = time-limit: a részleges kimenet is használható
           if [ "$rc" -ne 0 ] && [ "$rc" -ne 3 ]; then
