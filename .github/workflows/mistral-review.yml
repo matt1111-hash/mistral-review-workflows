@@ -4,10 +4,10 @@ on:
   workflow_call:
     inputs:
       model:
-        description: "Vibe modell alias (pl. large-4, glm-5.3-vibe)"
+        description: "Vibe modell neve a friss CI telepítésben (pl. mistral-large-4-0, zai-glm-5-3)"
         type: string
         required: false
-        default: "large-4"
+        default: "mistral-large-4-0"
       max_turns:
         description: "Maximális agent körök száma (headless mód)"
         type: number
@@ -31,9 +31,8 @@ permissions:
   contents: read
   pull-requests: write
 
-concurrency:
-  group: mistral-vibe-review-pr-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+# Megjegyzés: workflow_call (reusable) workflow-ban a top-level `concurrency`
+# kulcs érvénytelen — a concurrency-t a hívó workflow szintjén kell megadni.
 
 jobs:
   review:

@@ -49,7 +49,7 @@ gh secret set MISTRAL_API_KEY --repo <owner>/<repo>
 ## Inputok (opcionális)
 | Input | Alapérték | Jelentés |
 |---|---|---|
-| `model` | `large-4` | Vibe modell alias |
+| `model` | `mistral-large-4-0` | Vibe modell neve (friss CI telepítésben elérhető: `mistral-large-4-0`, `zai-glm-5-3`, ...) |
 | `max_turns` | `20` | Maximális agent körök |
 | `time_limit_seconds` | `600` | Futásidő limit |
 | `max_price_usd` | `3` | Költséglimit |
