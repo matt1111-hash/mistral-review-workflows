@@ -27,8 +27,12 @@ jobs:
   mistral-review:
     name: Mistral Vibe review
     uses: matt1111-hash/mistral-review-workflows/.github/workflows/mistral-review.yml@main
-    secrets: inherit
+    secrets:
+      MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
 ```
+
+Megjegyzés: `secrets: inherit` csak ugyanazon org/enterprise alatt működik, ezért user-owned
+repók között a secretet explicit módon kell továbbítani, ahogy a fenti példában.
 
 A célrepóban be kell állítani a `MISTRAL_API_KEY` repository secretet (Vibe API kulcs):
 
